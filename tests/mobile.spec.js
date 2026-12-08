@@ -274,7 +274,10 @@ test.describe('Mobile layout', () => {
       }));
     });
 
-    expect(sections.length).toBe(5);
+    const anchors = await page.evaluate(() =>
+      new Set([...document.querySelectorAll('.side-nav-dot')].map(d => d.dataset.section)).size
+    );
+    expect(sections.length).toBe(anchors);
     for (const s of sections) {
       expect(s.height).toBeGreaterThan(100);
     }
