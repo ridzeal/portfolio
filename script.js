@@ -264,6 +264,8 @@ function initNavigation() {
 function initCounters() {
   const counters = document.querySelectorAll('.stat-number');
   if (!counters.length) return;
+  // Values are real in the HTML already; don't reset them for reduced-motion users.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
